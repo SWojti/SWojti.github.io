@@ -100,7 +100,7 @@ const head = `<link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">`;
+<link rel="stylesheet" href="/style.css?v=5">`;
 
 function bar(current) {
   const link = (href, label, key) =>
@@ -125,9 +125,9 @@ function shell({ title, current, heading, intro, content }) {
 ${head}
 </head>
 <body>
-<div class="sheet">
+<div class="frame">
 ${bar(current)}
-<main class="legal">
+<main>
 <p class="kicker">Potato · calorie diary</p>
 <h1>${esc(heading)}</h1>
 ${intro}
@@ -183,16 +183,15 @@ const index = `<!DOCTYPE html>
 ${head}
 </head>
 <body>
-<div class="sheet">
+<div class="frame">
 ${bar('')}
+<div class="home">
 <section class="hero">
-<div class="hero-inner">
 <div class="hero-copy">
 <h1>Potato</h1>
 <p>A calorie diary. Log what you eat, scan a plate, and keep the recipes you actually cook.</p>
 </div>
 <img class="hero-logo" src="/logo.png" alt="Potato">
-</div>
 </section>
 <section class="block">
 <h2>What it does</h2>
@@ -206,6 +205,7 @@ ${features.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></art
 ${questions.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('\n')}
 </div>
 </section>
+</div>
 <footer>
 <p>Potato</p>
 <p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
