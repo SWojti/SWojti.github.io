@@ -182,13 +182,17 @@ const index = `<!DOCTYPE html>
 <title>Potato – Calorie diary</title>
 ${head}
 </head>
-<body>
-<div class="frame">
+<body class="front">
 ${bar('')}
-<main class="home">
-<img class="mascot" src="/logo.png" alt="Potato">
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
 <h1>Potato</h1>
-<p class="lede">A calorie diary. Log what you eat, scan a plate, and keep the recipes you actually cook.</p>
+<p>A calorie diary. Log what you eat, scan a plate, and keep the recipes you actually cook.</p>
+</div>
+<img class="hero-logo" src="/logo.png" alt="Potato">
+</div>
+</section>
 <section class="block">
 <h2>What it does</h2>
 <div class="grid">
@@ -201,13 +205,11 @@ ${features.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></art
 ${questions.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('\n')}
 </div>
 </section>
-</main>
 <footer>
 <p>Potato</p>
 <p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
 </footer>
-</div>
 </body>
 </html>
 `;

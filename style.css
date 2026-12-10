@@ -165,3 +165,40 @@ footer p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
   .grid, .faqs { grid-template-columns: 1fr; }
   .doc { border-radius: 22px; padding: 4px 18px 10px; }
 }
+
+body.front { background: #111111; }
+body.front .bar {
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 22px 24px 8px;
+  background: #eef6e4;
+  border-radius: 32px 32px 0 0;
+}
+body.front .hero { background: #eef6e4; padding: 12px 24px 56px; }
+body.front .hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+body.front .hero-copy { max-width: 520px; }
+body.front .hero p { margin: 12px 0 0; color: #3d4a32; font-size: 17px; line-height: 1.55; font-weight: 650; }
+body.front .hero-logo { width: 180px; height: auto; }
+body.front h1 { font-size: 48px; letter-spacing: -1px; }
+body.front .block { max-width: 980px; margin: 0 auto; padding: 36px 24px; background: #ffffff; text-align: left; }
+body.front .block h2 { margin: 0 0 18px; color: #7ea31a; font-size: 28px; text-align: center; }
+body.front .grid, body.front .faqs { display: grid; gap: 14px; }
+body.front .grid { grid-template-columns: repeat(3, 1fr); }
+body.front .faqs { grid-template-columns: 1fr 1fr; }
+body.front article { background: #ffffff; border: 1px solid #e3ecd8; border-radius: 18px; padding: 18px; }
+body.front footer { background: #ffffff; }
+@media (max-width: 800px) {
+  body.front .hero-inner { flex-direction: column; text-align: center; }
+  body.front .hero-copy { max-width: none; }
+  body.front .grid, body.front .faqs { grid-template-columns: 1fr; }
+  body.front .hero-logo { width: 140px; }
+  body.front h1 { font-size: 36px; }
+}
