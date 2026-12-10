@@ -96,39 +96,45 @@ function esc(value) {
     .replaceAll(contact, `<a href="mailto:${contact}">${contact}</a>`);
 }
 
-function shell({ title, current, kicker, heading, intro, content }) {
+const head = `<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">`;
+
+function bar(current) {
   const link = (href, label, key) =>
     `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<header class="bar">
+<a class="brand" href="/"><img src="/logo.png" alt="">Potato</a>
+<nav>
+${link('/potato/privacy/', 'Privacy', 'privacy')}
+${link('/potato/terms/', 'Terms', 'terms')}
+<!-- APP_STORE: add the App Store badge in this nav when Potato is listed. -->
+</nav>
+</header>`;
+}
+
+function shell({ title, current, heading, intro, content }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<link rel="icon" href="/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+${head}
 </head>
 <body>
-<header class="bar">
-<a class="brand" href="/"><img src="/logo.png" alt="">Potato</a>
-<nav>
-${link('/potato/privacy/', 'Privacy', 'privacy')}
-${link('/potato/terms/', 'Terms', 'terms')}
-</nav>
-</header>
-<main>
-<p class="kicker">${esc(kicker)}</p>
+${bar(current)}
+<main class="sheet">
 <h1>${esc(heading)}</h1>
 ${intro}
 ${content}
 </main>
 <footer>
-<p>Potato is published by a private person.</p>
+<p>Potato</p>
+<p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
-<!-- APP_STORE: add the App Store link here when Potato is listed. -->
 </footer>
 </body>
 </html>
@@ -142,44 +148,64 @@ function page(title, current, blocks) {
   return shell({
     title: `${title} · Potato`,
     current,
-    kicker: 'Potato · calorie diary',
     heading: title,
     intro: `<p class="updated">Updated ${updated}</p>`,
-    content: `<div class="doc">\n${body}\n</div>`,
+    content: body,
   });
 }
+
+const features = [
+  ['Diary', 'Log a meal and see what is left for the day.'],
+  ['Photo', 'Photograph a plate, then fix the estimate before you save it.'],
+  ['Foods', 'Search products, scan a barcode, and keep your own foods.'],
+  ['Recipes', 'Save a recipe and log half a serving, one, or more.'],
+  ['Progress', 'Record your weight and keep progress photos.'],
+  ['Premium', 'Photo scans and recipe import. You pay Apple, and you can cancel in Settings.'],
+];
+
+const questions = [
+  ['Is a photo an exact calorie count?', 'No. It is an estimate. You can change the foods and the grams before it goes in the diary.'],
+  ['What does Premium include?', 'The meal photo, a typed meal description, and turning a messy recipe caption into ingredients.'],
+  ['What happens if I cancel?', 'Premium stays until the end of the time you already paid for. Cancel it under Manage subscription.'],
+  ['Can I delete my account?', 'Yes. Delete account in Settings removes the diary, recipes, and photos stored for that account.'],
+];
 
 const index = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Potato</title>
-<link rel="icon" href="/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<title>Potato – Calorie diary</title>
+${head}
 </head>
 <body>
-<header class="bar">
-<a class="brand" href="/"><img src="/logo.png" alt="">Potato</a>
-<nav>
-<a href="/potato/privacy/">Privacy</a>
-<a href="/potato/terms/">Terms</a>
-</nav>
-</header>
-<main class="hero">
-<img class="mascot" src="/logo.png" alt="Potato">
+${bar('')}
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
 <h1>Potato</h1>
-<p class="lede">A calorie diary.</p>
-<div class="actions">
-<a href="/potato/privacy/">Privacy Policy</a>
-<a class="ghost" href="/potato/terms/">Terms of Use</a>
-<!-- APP_STORE: add the App Store badge here when Potato is listed. -->
+<p>A calorie diary. Log what you eat, scan a plate, and keep the recipes you actually cook.</p>
 </div>
-<p class="fine">Contact <a href="mailto:${contact}">${contact}</a></p>
-</main>
+<img class="hero-logo" src="/logo.png" alt="Potato">
+</div>
+</section>
+<section class="block">
+<h2>What it does</h2>
+<div class="grid">
+${features.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('\n')}
+</div>
+</section>
+<section class="block">
+<h2>Questions</h2>
+<div class="faqs">
+${questions.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('\n')}
+</div>
+</section>
+<footer>
+<p>Potato</p>
+<p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
+<p>Contact: <a href="mailto:${contact}">${contact}</a></p>
+</footer>
 </body>
 </html>
 `;
