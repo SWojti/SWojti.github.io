@@ -105,12 +105,15 @@ function shell({ title, current, kicker, heading, intro, content }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="bar">
-<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Potato</a>
+<a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Potato</a>
 <nav>
 ${link('/potato/privacy/', 'Privacy', 'privacy')}
 ${link('/potato/terms/', 'Terms', 'terms')}
@@ -125,6 +128,7 @@ ${content}
 <footer>
 <p>Potato is published by a private person.</p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
+<!-- APP_STORE: add the App Store link here when Potato is listed. -->
 </footer>
 </body>
 </html>
@@ -145,26 +149,33 @@ function page(title, current, blocks) {
   });
 }
 
-const index = shell({
-  title: 'Swojti',
-  current: '',
-  kicker: 'Swojti',
-  heading: 'Apps published by a private person.',
-  intro: '',
-  content: `<article class="app">
-<div class="app-head">
-<span class="mark lg" aria-hidden="true"></span>
-<div>
-<h2>Potato</h2>
-<p>A calorie diary.</p>
-</div>
-</div>
+const index = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potato</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+<main class="hero">
+<img class="mascot" src="/logo.png" alt="Potato">
+<h1>Potato</h1>
+<p class="lede">A calorie diary.</p>
 <div class="actions">
 <a href="/potato/privacy/">Privacy Policy</a>
 <a class="ghost" href="/potato/terms/">Terms of Use</a>
+<!-- APP_STORE: add the App Store badge here when Potato is listed. -->
 </div>
-</article>`,
-});
+<p class="fine">Contact <a href="mailto:${contact}">${contact}</a></p>
+</main>
+</body>
+</html>
+`;
 
 mkdirSync('potato/privacy', { recursive: true });
 mkdirSync('potato/terms', { recursive: true });
