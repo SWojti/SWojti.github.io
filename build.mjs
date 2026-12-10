@@ -125,9 +125,10 @@ function shell({ title, current, heading, intro, content }) {
 ${head}
 </head>
 <body>
+<div class="frame">
 ${bar(current)}
-<div class="page">
-<main class="sheet">
+<main>
+<p class="kicker">Potato · calorie diary</p>
 <h1>${esc(heading)}</h1>
 ${intro}
 <div class="doc">
@@ -135,8 +136,7 @@ ${content}
 </div>
 </main>
 <footer>
-<p>Potato</p>
-<p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
+<p>Potato is published by a private person.</p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
 </footer>
 </div>
@@ -183,17 +183,12 @@ const index = `<!DOCTYPE html>
 ${head}
 </head>
 <body>
+<div class="frame">
 ${bar('')}
-<div class="page">
-<section class="hero">
-<div class="hero-inner">
-<div class="hero-copy">
+<main class="home">
+<img class="mascot" src="/logo.png" alt="Potato">
 <h1>Potato</h1>
-<p>A calorie diary. Log what you eat, scan a plate, and keep the recipes you actually cook.</p>
-</div>
-<img class="hero-logo" src="/logo.png" alt="Potato">
-</div>
-</section>
+<p class="lede">A calorie diary. Log what you eat, scan a plate, and keep the recipes you actually cook.</p>
 <section class="block">
 <h2>What it does</h2>
 <div class="grid">
@@ -206,6 +201,7 @@ ${features.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></art
 ${questions.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('\n')}
 </div>
 </section>
+</main>
 <footer>
 <p>Potato</p>
 <p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
