@@ -96,56 +96,78 @@ function esc(value) {
     .replaceAll(contact, `<a href="mailto:${contact}">${contact}</a>`);
 }
 
-function page(title, blocks) {
-  const body = blocks
-    .map(([heading, paragraphs]) => `<h2>${esc(heading)}</h2>${paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}`)
-    .join('\n');
+function shell({ title, current, kicker, heading, intro, content }) {
+  const link = (href, label, key) =>
+    `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Potato</title>
+<title>${esc(title)}</title>
+<link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<header class="bar">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Potato</a>
+<nav>
+${link('/potato/privacy/', 'Privacy', 'privacy')}
+${link('/potato/terms/', 'Terms', 'terms')}
+</nav>
+</header>
 <main>
-<p><a href="/">Swojti</a></p>
-<h1>${esc(title)}</h1>
-<p class="muted">Potato</p>
-${body}
+<p class="kicker">${esc(kicker)}</p>
+<h1>${esc(heading)}</h1>
+${intro}
+${content}
 </main>
+<footer>
+<p>Potato is published by a private person.</p>
+<p>Contact: <a href="mailto:${contact}">${contact}</a></p>
+</footer>
 </body>
 </html>
 `;
 }
 
-const index = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swojti</title>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<main>
-<h1>Swojti</h1>
-<p>Apps published by a private person.</p>
-<p>Contact: <a href="mailto:${contact}">${contact}</a></p>
+function page(title, current, blocks) {
+  const body = blocks
+    .map(([heading, paragraphs]) => `<section><h2>${esc(heading)}</h2>${paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}</section>`)
+    .join('\n');
+  return shell({
+    title: `${title} · Potato`,
+    current,
+    kicker: 'Potato · calorie diary',
+    heading: title,
+    intro: `<p class="updated">Updated ${updated}</p>`,
+    content: `<div class="doc">\n${body}\n</div>`,
+  });
+}
+
+const index = shell({
+  title: 'Swojti',
+  current: '',
+  kicker: 'Swojti',
+  heading: 'Apps published by a private person.',
+  intro: '',
+  content: `<article class="app">
+<div class="app-head">
+<span class="mark lg" aria-hidden="true"></span>
+<div>
 <h2>Potato</h2>
-<p class="muted">A calorie diary.</p>
-<nav>
+<p>A calorie diary.</p>
+</div>
+</div>
+<div class="actions">
 <a href="/potato/privacy/">Privacy Policy</a>
-<a href="/potato/terms/">Terms of Use</a>
-</nav>
-</main>
-</body>
-</html>
-`;
+<a class="ghost" href="/potato/terms/">Terms of Use</a>
+</div>
+</article>`,
+});
 
 mkdirSync('potato/privacy', { recursive: true });
 mkdirSync('potato/terms', { recursive: true });
 writeFileSync('index.html', index);
-writeFileSync('potato/privacy/index.html', page('Privacy Policy', privacy));
-writeFileSync('potato/terms/index.html', page('Terms of Use', terms));
+writeFileSync('potato/privacy/index.html', page('Privacy Policy', 'privacy', privacy));
+writeFileSync('potato/terms/index.html', page('Terms of Use', 'terms', terms));
