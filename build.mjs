@@ -113,7 +113,7 @@ function shell({ title, current, kicker, heading, intro, content }) {
 </head>
 <body>
 <header class="bar">
-<a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Potato</a>
+<a class="brand" href="/"><img src="/logo.png" alt="">Potato</a>
 <nav>
 ${link('/potato/privacy/', 'Privacy', 'privacy')}
 ${link('/potato/terms/', 'Terms', 'terms')}
@@ -161,7 +161,14 @@ const index = `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body class="home">
+<body>
+<header class="bar">
+<a class="brand" href="/"><img src="/logo.png" alt="">Potato</a>
+<nav>
+<a href="/potato/privacy/">Privacy</a>
+<a href="/potato/terms/">Terms</a>
+</nav>
+</header>
 <main class="hero">
 <img class="mascot" src="/logo.png" alt="Potato">
 <h1>Potato</h1>

@@ -46,9 +46,8 @@ a { color: #41591b; }
 }
 
 .brand img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+  height: 36px;
+  width: auto;
 }
 
 nav { display: flex; gap: 4px; }
@@ -140,37 +139,28 @@ footer p {
   font-weight: 700;
 }
 
-body.home {
-  background: #111111;
-  color: #ffffff;
-}
-
 .hero {
-  min-height: 100vh;
   max-width: 520px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  padding: 48px 24px 64px;
+  padding: 48px 24px 24px;
 }
 
 .mascot {
-  width: 180px;
-  height: 180px;
-  object-fit: contain;
+  height: 120px;
+  width: auto;
 }
 
 .hero h1 {
-  margin-top: 8px;
-  font-size: 56px;
-  color: #ffffff;
+  margin-top: 12px;
+  font-size: 40px;
 }
 
 .lede {
   margin: 6px 0 0;
-  color: #c7c7cc;
+  color: var(--muted);
   font-size: 18px;
   font-weight: 700;
 }
@@ -195,22 +185,22 @@ body.home {
 }
 
 .actions a.ghost {
-  background: #2c2c2e;
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .fine {
   margin-top: 28px;
-  color: #8e8e93;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 700;
 }
 
-.fine a { color: #d5d5d8; }
+.fine a { color: #41591b; }
 
 @media (max-width: 640px) {
   h1 { font-size: 36px; }
-  .hero h1 { font-size: 44px; }
+  .hero h1 { font-size: 36px; }
   .doc { border-radius: 22px; padding: 4px 18px 10px; }
   nav a { padding: 8px 10px; }
 }
