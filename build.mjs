@@ -125,9 +125,9 @@ function shell({ title, current, heading, intro, content }) {
 ${head}
 </head>
 <body>
-<div class="frame">
+<div class="sheet">
 ${bar(current)}
-<main>
+<main class="legal">
 <p class="kicker">Potato · calorie diary</p>
 <h1>${esc(heading)}</h1>
 ${intro}
@@ -182,7 +182,8 @@ const index = `<!DOCTYPE html>
 <title>Potato – Calorie diary</title>
 ${head}
 </head>
-<body class="front">
+<body>
+<div class="sheet">
 ${bar('')}
 <section class="hero">
 <div class="hero-inner">
@@ -210,6 +211,7 @@ ${questions.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></ar
 <p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
 </footer>
+</div>
 </body>
 </html>
 `;
