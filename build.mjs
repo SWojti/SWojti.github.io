@@ -126,16 +126,20 @@ ${head}
 </head>
 <body>
 ${bar(current)}
+<div class="page">
 <main class="sheet">
 <h1>${esc(heading)}</h1>
 ${intro}
+<div class="doc">
 ${content}
+</div>
 </main>
 <footer>
 <p>Potato</p>
 <p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
 </footer>
+</div>
 </body>
 </html>
 `;
@@ -180,6 +184,7 @@ ${head}
 </head>
 <body>
 ${bar('')}
+<div class="page">
 <section class="hero">
 <div class="hero-inner">
 <div class="hero-copy">
@@ -206,6 +211,7 @@ ${questions.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></ar
 <p><a href="/potato/privacy/">Privacy Policy</a> · <a href="/potato/terms/">Terms of Use</a></p>
 <p>Contact: <a href="mailto:${contact}">${contact}</a></p>
 </footer>
+</div>
 </body>
 </html>
 `;
